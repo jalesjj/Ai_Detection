@@ -1,0 +1,17 @@
+Buka 2 terminal terpisah di folder project website:
+
+1. Jalankan Backend (FastAPI)
+
+cd Backend
+uvicorn main:app --reload
+
+(Jika pakai virtual environment, aktifkan dulu .venv\Scripts\activate sebelum menjalankan uvicorn.) 
+
+Backend berjalan di http://127.0.0.1:8000.
+
+2. Jalankan Frontend (Vue)
+
+cd frontend
+npm run serve
+
+Frontend berjalan di http://localhost:8080.

@@ -1,0 +1,74 @@
+.sidebar {
+  width: 260px;
+  background: #0f3460;
+  color: #ffffff;
+  height: 100vh;
+  position: fixed;
+  left: 0; top: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.logo-icon {
+  background: #f2c21a;
+  color: #0f3460;
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800;
+}
+.logo-title { display: block; font-weight: 700; font-size: 1rem; color: #ffffff; }
+.logo-sub   { display: block; font-size: 0.72rem; color: #94a3b8; }
+
+.nav-section { margin-bottom: 24px; }
+.nav-label {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+  padding-left: 12px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+  transition: all 0.2s;
+}
+.nav-item:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
+.nav-item.router-link-active {
+  background: rgba(242, 194, 26, 0.16);
+  color: #f2c21a;
+  font-weight: 600;
+}
+
+.user-info {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.user-avatar {
+  background: #f2c21a;
+  color: #0f3460;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.85rem;
+}
+.user-name { display: block; font-size: 0.88rem; font-weight: 600; color: #ffffff; }
+.user-role { display: block; font-size: 0.75rem; color: #94a3b8; }

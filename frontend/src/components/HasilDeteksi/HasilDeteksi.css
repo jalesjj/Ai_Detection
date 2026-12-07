@@ -1,0 +1,86 @@
+.hasil-wrap { margin-top: 24px; }
+
+.label-utama {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+.ai    { background: #fef2f2; border: 1px solid #fecaca; }
+.human { background: #f0fdf4; border: 1px solid #bbf7d0; }
+
+.label-icon { font-size: 2rem; }
+.label-judul {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #dc2626;
+}
+.human .label-judul { color: #16a34a; }
+.label-sub  { font-size: 0.85rem; color: #64748b; margin-top: 4px; }
+.label-persen {
+  margin-left: auto;
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #dc2626;
+}
+.human .label-persen { color: #16a34a; }
+
+.bar-wrap {
+  display: flex;
+  height: 38px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(15, 52, 96, 0.08);
+}
+.bar-human {
+  position: relative;
+  background: linear-gradient(90deg, #16a34a, #22c55e, #4ade80, #22c55e);
+  background-size: 200% 100%;
+  color: white;
+  font-weight: 600;
+  display: flex; align-items: center;
+  padding-left: 12px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  animation: oceanWave 3s ease-in-out infinite;
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bar-human::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: 0;
+  width: 12px;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,255,255,0.05), rgba(255,255,255,0.45));
+  background-size: 100% 200%;
+  filter: blur(2px);
+  animation: waveBorder 2s ease-in-out infinite;
+  pointer-events: none;
+}
+.bar-ai {
+  background: linear-gradient(90deg, #ef4444, #f87171, #dc2626, #ef4444);
+  background-size: 200% 100%;
+  color: white;
+  font-weight: 600;
+  display: flex; align-items: center;
+  padding-left: 12px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  animation: oceanWave 3s ease-in-out infinite reverse;
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes oceanWave {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes waveBorder {
+  0%   { background-position: 0% 0%; opacity: 0.6; }
+  50%  { background-position: 0% 100%; opacity: 1; }
+  100% { background-position: 0% 0%; opacity: 0.6; }
+}
