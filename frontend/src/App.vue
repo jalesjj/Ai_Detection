@@ -1,5 +1,5 @@
 <template>
-  <div id="app">
+  <div class="app-layout">
     <Sidebar />
     <div class="main-content">
       <header class="top-header">
@@ -120,20 +120,48 @@ export default {
 
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body {
+html, body {
+  width: 100%;
   background: #f4f6fa;
   color: #0f172a;
   font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-#app {
+.app-layout {
   display: flex;
+  width: 100%;
   min-height: 100vh;
 }
 .main-content {
   flex: 1;
+  min-width: 0;
+  width: calc(100vw - 260px);
+  max-width: calc(100vw - 260px);
   margin-left: 260px;
   padding: 24px 32px 32px;
+}
+
+@media (max-width: 768px) {
+  .app-layout {
+    flex-direction: column;
+  }
+  .main-content {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    padding: 16px;
+  }
+  .top-header {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+  .guest-note {
+    display: none;
+  }
+  .modal-card {
+    margin: 0 16px;
+  }
 }
 
 .top-header {

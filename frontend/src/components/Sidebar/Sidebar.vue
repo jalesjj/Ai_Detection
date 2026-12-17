@@ -9,16 +9,6 @@
       <router-link v-if="loggedIn" to="/riwayat" class="nav-item">
         <i class="bi bi-clock-history nav-icon"></i> Detection History
       </router-link>
-      <div v-else class="nav-item nav-locked" title="Login to access Detection History">
-        <i class="bi bi-lock nav-icon"></i> Detection History
-      </div>
-    </div>
-
-    <div v-if="adminUser" class="nav-section">
-      <p class="nav-label">ADMIN</p>
-      <router-link to="/riwayat" class="nav-item">
-        <i class="bi bi-columns-gap nav-icon"></i> All History
-      </router-link>
     </div>
   </div>
 </template>

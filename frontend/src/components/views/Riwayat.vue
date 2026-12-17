@@ -2,7 +2,6 @@
   <div>
     <div class="page-header">
       <h1>Detection History</h1>
-      <span v-if="isAdminUser" class="badge">Admin View (All Users)</span>
     </div>
 
     <div v-if="loading" class="card">Loading history...</div>
@@ -14,20 +13,42 @@
         <div class="history-top">
           <div class="history-meta">
             <span v-if="item.file_name" class="history-file">
-              <i class="bi bi-file-earmark-text"></i> {{ item.file_name }}
+              <i :class="item.file_name.toLowerCase().endsWith('.pdf') ? 'bi bi-file-earmark-pdf-fill pdf-icon' : 'bi bi-file-earmark-text'"></i>
+              {{ item.file_name }}
             </span>
             <span v-else class="history-file">
               <i class="bi bi-fonts"></i> Text Input
             </span>
-            <span v-if="isAdminUser" class="history-user">by {{ item.username }}</span>
           </div>
           <span :class="['history-label', item.label === 'AI-Generated' ? 'ai' : 'human']">
             {{ item.label }} · {{ item.confidence }}%
           </span>
         </div>
-        <p class="history-preview">{{ item.text_preview }}</p>
+
+        <div class="history-actions">
+          <button
+            v-if="item.has_pdf"
+            type="button"
+            class="btn-action btn-pdf"
+            @click="openPdf(item.id)"
+          >
+            <i class="bi bi-file-earmark-pdf"></i> Lihat File PDF
+          </button>
+          <button
+            type="button"
+            class="btn-action"
+            @click="toggleExpand(item.id)"
+          >
+            <i :class="expandedIds[item.id] ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+            {{ expandedIds[item.id] ? 'Sembunyikan Teks yang Dianalisis' : 'Lihat Teks yang Dianalisis' }}
+          </button>
+        </div>
+
+        <div v-if="expandedIds[item.id]" class="history-full-text">
+          {{ item.text_preview }}
+        </div>
+
         <div class="history-footer">
-          <span>Human: {{ item.prob_human }}% · AI: {{ item.prob_ai }}%</span>
           <span>{{ formatDate(item.created_at) }}</span>
         </div>
       </div>
@@ -37,21 +58,17 @@
 
 <script>
 import axios from 'axios'
-import { authHeaders, isAdmin } from '../../utils/auth'
+import { authHeaders } from '../../utils/auth'
 
 export default {
   name: 'RiwayatView',
   data() {
     return {
       items: [],
+      expandedIds: {},
       loading: false,
       error: null,
     }
-  },
-  computed: {
-    isAdminUser() {
-      return isAdmin()
-    },
   },
   async mounted() {
     this.loading = true
@@ -67,9 +84,31 @@ export default {
     }
   },
   methods: {
+    toggleExpand(id) {
+      this.expandedIds[id] = !this.expandedIds[id]
+    },
+    async openPdf(id) {
+      try {
+        const res = await axios.get(`http://localhost:8000/api/riwayat/${id}/pdf`, {
+          headers: authHeaders(),
+          responseType: 'blob',
+        })
+        const url = URL.createObjectURL(new Blob([res.data], { type: 'application/pdf' }))
+        window.open(url, '_blank')
+      } catch {
+        alert('Gagal membuka file PDF.')
+      }
+    },
     formatDate(iso) {
       if (!iso) return ''
-      return new Date(iso).toLocaleString()
+      return new Date(iso).toLocaleString('id-ID', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+      })
     },
   },
 }
@@ -87,15 +126,6 @@ export default {
   font-weight: 700;
   color: #0f3460;
 }
-.badge {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #0f3460;
-  background: #fef8e1;
-  border: 1px solid #f2c21a;
-  padding: 4px 12px;
-  border-radius: 20px;
-}
 .card {
   background: #ffffff;
   border: 1px solid #e2e8f0;
@@ -112,7 +142,8 @@ export default {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  gap: 12px;
+  margin-bottom: 12px;
 }
 .history-meta {
   display: flex;
@@ -120,19 +151,22 @@ export default {
   gap: 10px;
 }
 .history-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-weight: 700;
   color: #0f3460;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
 }
-.history-user {
-  font-size: 0.8rem;
-  color: #64748b;
+.pdf-icon {
+  color: #dc2626;
 }
 .history-label {
   font-size: 0.8rem;
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 999px;
+  white-space: nowrap;
 }
 .history-label.ai {
   background: #fef2f2;
@@ -142,15 +176,52 @@ export default {
   background: #ecfdf5;
   color: #059669;
 }
-.history-preview {
+.history-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.btn-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f1f5f9;
+  color: #0f3460;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-action:hover {
+  background: #e2e8f0;
+}
+.btn-pdf {
+  background: #fef2f2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+.btn-pdf:hover {
+  background: #fee2e2;
+}
+.history-full-text {
   font-size: 0.88rem;
   color: #334155;
-  line-height: 1.5;
+  line-height: 1.6;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px 14px;
   margin-bottom: 10px;
+  white-space: pre-wrap;
+  max-height: 360px;
+  overflow-y: auto;
 }
 .history-footer {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   font-size: 0.78rem;
   color: #64748b;
 }

@@ -5,7 +5,7 @@ from sqlalchemy.orm import declarative_base, sessionmaker, relationship
 
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
-    "postgresql+psycopg2://aidetector:aidetector123@localhost:5432/aidetector_db"
+    "postgresql+psycopg2://postgres:postgres@localhost:5432/aidetector_db"
 )
 
 engine = create_engine(DATABASE_URL)
@@ -19,7 +19,7 @@ class User(Base):
     id = Column(Integer, primary_key=True, index=True)
     username = Column(String(64), unique=True, index=True, nullable=False)
     password_hash = Column(String(255), nullable=False)
-    role = Column(String(20), nullable=False, default="publik")  # "admin" or "publik"
+    role = Column(String(20), nullable=False, default="publik")
     created_at = Column(DateTime, default=datetime.utcnow)
 
     histories = relationship("DetectionHistory", back_populates="user")
@@ -31,6 +31,7 @@ class DetectionHistory(Base):
     id = Column(Integer, primary_key=True, index=True)
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     file_name = Column(String(255), nullable=True)
+    pdf_path = Column(String(500), nullable=True)
     text_preview = Column(Text, nullable=False)
     label = Column(String(50), nullable=False)
     confidence = Column(Float, nullable=False)

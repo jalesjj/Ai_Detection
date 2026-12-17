@@ -254,3 +254,20 @@ textarea:focus {
 .result-card :deep(.hasil-wrap) {
   margin-top: 0;
 }
+
+@media (max-width: 768px) {
+  .card {
+    padding: 16px;
+  }
+  .card-title-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .model-grid {
+    grid-template-columns: 1fr;
+  }
+  .dropzone {
+    padding: 28px 16px;
+  }
+}

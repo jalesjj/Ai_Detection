@@ -28,7 +28,7 @@ export default {
     },
     async extractFileText(file) {
       if (file.name.toLowerCase().endsWith('.txt')) {
-        return await this.readTxtFile(file)
+        return { text: await this.readTxtFile(file), pdf_path: null }
       }
       if (file.name.toLowerCase().endsWith('.pdf')) {
         const formData = new FormData()
@@ -36,7 +36,7 @@ export default {
         const res = await axios.post('http://localhost:8000/api/upload', formData, {
           headers: { 'Content-Type': 'multipart/form-data' }
         })
-        return res.data.text
+        return { text: res.data.text, pdf_path: res.data.pdf_path || null }
       }
       throw new Error('Unsupported file format')
     },
@@ -61,10 +61,10 @@ export default {
           const batchResults = []
           for (const file of this.uploadedFiles) {
             try {
-              const text = await this.extractFileText(file)
+              const { text, pdf_path } = await this.extractFileText(file)
               const res = await axios.post(
                 'http://localhost:8000/api/predict',
-                { text, file_name: file.name },
+                { text, file_name: file.name, pdf_path },
                 { headers: authHeaders() }
               )
               batchResults.push({
