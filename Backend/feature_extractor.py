@@ -1,3 +1,4 @@
+
 import nltk
 import numpy as np
 import textstat
@@ -14,18 +15,10 @@ nltk.download('stopwords', quiet=True)
 
 nlp = spacy.load("en_core_web_sm")
 
-VOICED     = set('bvdgzjmnlrwy')
-VOICELESS  = set('pftksʃhx')
-VOWELS     = set('aeiou')
-
+VOICED    = set('bvdgzjmnlrwy')
+VOICELESS = set('pftksʃhx')
+VOWELS    = set('aeiou')
 STOP_WORDS = set(stopwords.words('english'))
-CONTRACTIONS = {"n't", "'re", "'ve", "'ll", "'d", "'m", "'s"}
-CONTRACTIONS_FULL = {
-    "dont", "doesnt", "didnt", "cant", "couldnt", "wouldnt", "shouldnt",
-    "wont", "isnt", "arent", "wasnt", "werent", "hasnt", "havent", "hadnt",
-    "im", "ive", "ill", "id", "youre", "youve", "youll", "youd",
-    "hes", "shes", "its", "were", "theyre", "theyve", "theyll", "theyd"
-}
 
 
 def fonologis(text):
@@ -70,18 +63,14 @@ def leksikal(text):
     tokens = nltk.word_tokenize(text)
     words  = [w for w in tokens if w.isalpha()]
     if len(words) == 0:
-        return 0.0, 0.0, 0.0, 0.0, 0.0
-    difficult_ratio   = textstat.difficult_words(text) / max(len(words), 1)
-    content_words     = [w for w in words if w.lower() not in STOP_WORDS]
-    function_words    = [w for w in words if w.lower() in STOP_WORDS]
-    cf_ratio          = len(content_words) / max(len(function_words), 1)
-    avg_word_len      = np.mean([len(w) for w in words])
-    ttr               = len(set(w.lower() for w in words)) / len(words)
-    contraction_ratio = (
-        sum(1 for t in tokens if t.lower() in CONTRACTIONS) +
-        sum(1 for w in words  if w.lower() in CONTRACTIONS_FULL)
-    ) / len(words)
-    return difficult_ratio, cf_ratio, avg_word_len, ttr, contraction_ratio
+        return 0.0, 0.0, 0.0, 0.0
+    difficult_ratio = textstat.difficult_words(text) / max(len(words), 1)
+    content_words   = [w for w in words if w.lower() not in STOP_WORDS]
+    function_words  = [w for w in words if w.lower() in STOP_WORDS]
+    cf_ratio        = len(content_words) / max(len(function_words), 1)
+    avg_word_len    = np.mean([len(w) for w in words])
+    ttr             = len(set(w.lower() for w in words)) / len(words)
+    return difficult_ratio, cf_ratio, avg_word_len, ttr
 
 
 def keterbacaan(text):
@@ -103,8 +92,8 @@ def ekstrak_semua_fitur(text: str) -> dict:
         f1, f2, f3                   = fonologis(text)
         f4, f5, f6, f7, f8, f9, f10 = morfologis(text)
         f11, f12, f13, f14, f15      = sintaktis(text)
-        f16, f17, f18, f19, f20      = leksikal(text)
-        f21, f22, f23, f24           = keterbacaan(text)
+        f16, f17, f18, f19           = leksikal(text)
+        f20, f21, f22, f23           = keterbacaan(text)
         return {
             'voiced_ratio'        : f1,
             'voiceless_ratio'     : f2,
@@ -125,11 +114,10 @@ def ekstrak_semua_fitur(text: str) -> dict:
             'content_func_ratio'  : f17,
             'avg_word_len'        : f18,
             'lexical_richness'    : f19,
-            'contraction_count'   : f20,
-            'avg_sentence_length' : f21,
-            'flesch_reading_ease' : f22,
-            'hapax_legomenon_rate': f23,
-            'gunning_fog'         : f24,
+            'avg_sentence_length' : f20,
+            'flesch_reading_ease' : f21,
+            'hapax_legomenon_rate': f22,
+            'gunning_fog'         : f23,
         }
     except Exception as e:
         print(f"ERROR ekstraksi fitur: {e}")
@@ -138,6 +126,6 @@ def ekstrak_semua_fitur(text: str) -> dict:
             'noun_ratio','pronoun_ratio','verb_ratio','aux_verb_ratio',
             'prep_ratio','conj_ratio','adverb_ratio',
             'adj_modifier','direct_obj','conj_usage','prep_obj','prep_usage',
-            'difficult_ratio','content_func_ratio','avg_word_len','lexical_richness','contraction_count',
+            'difficult_ratio','content_func_ratio','avg_word_len','lexical_richness',
             'avg_sentence_length','flesch_reading_ease','hapax_legomenon_rate','gunning_fog'
         ]}

@@ -1,0 +1,49 @@
+import os
+from datetime import datetime
+from sqlalchemy import create_engine, Column, Integer, String, Float, Text, DateTime, ForeignKey
+from sqlalchemy.orm import declarative_base, sessionmaker, relationship
+
+DATABASE_URL = os.getenv(
+    "DATABASE_URL",
+    "postgresql+psycopg2://aidetector:aidetector123@localhost:5432/aidetector_db"
+)
+
+engine = create_engine(DATABASE_URL)
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+Base = declarative_base()
+
+
+class User(Base):
+    __tablename__ = "users"
+
+    id = Column(Integer, primary_key=True, index=True)
+    username = Column(String(64), unique=True, index=True, nullable=False)
+    password_hash = Column(String(255), nullable=False)
+    role = Column(String(20), nullable=False, default="publik")  # "admin" or "publik"
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    histories = relationship("DetectionHistory", back_populates="user")
+
+
+class DetectionHistory(Base):
+    __tablename__ = "detection_history"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    file_name = Column(String(255), nullable=True)
+    text_preview = Column(Text, nullable=False)
+    label = Column(String(50), nullable=False)
+    confidence = Column(Float, nullable=False)
+    prob_human = Column(Float, nullable=False)
+    prob_ai = Column(Float, nullable=False)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    user = relationship("User", back_populates="histories")
+
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()

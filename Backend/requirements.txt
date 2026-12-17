@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+pandas
+numpy
+joblib
+scikit-learn
+pdfplumber
+python-multipart
+nltk
+textstat
+spacy
+sqlalchemy
+psycopg2-binary
+bcrypt
+PyJWT

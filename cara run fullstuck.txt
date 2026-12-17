@@ -15,3 +15,6 @@ cd frontend
 npm run serve
 
 Frontend berjalan di http://localhost:8080.
+
+atau lebih cepat
+.\run.bat

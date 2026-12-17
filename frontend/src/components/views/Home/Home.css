@@ -112,6 +112,41 @@ textarea:focus {
   border-radius: 8px;
 }
 
+.model-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+.model-card {
+  padding: 18px 20px;
+}
+.model-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0f3460;
+  background: #fef8e1;
+  border: 1px solid #f2c21a;
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.model-nama {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f3460;
+  margin-bottom: 6px;
+}
+.model-hasil {
+  font-size: 0.9rem;
+  color: #334155;
+}
+.model-placeholder {
+  opacity: 0.7;
+  border-style: dashed;
+}
+
 .teks-hasil-card {
   margin-top: 20px;
 }
@@ -128,4 +163,94 @@ textarea:focus {
   max-height: 220px;
   overflow-y: auto;
   white-space: pre-wrap;
+}
+
+.dropzone-has-files {
+  padding: 24px;
+}
+.dropzone-dragging {
+  background: #e2e8f0;
+  border-color: #0a2647;
+}
+.file-preview-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.file-preview-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 120px;
+  padding: 14px 10px 10px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(15, 52, 96, 0.06);
+  cursor: default;
+}
+.file-preview-icon {
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+}
+.file-preview-icon.pdf {
+  color: #dc2626;
+}
+.file-preview-icon.txt {
+  color: #0f3460;
+}
+.file-preview-name {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #1e293b;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+}
+.file-remove-btn {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  background: #ffffff;
+  border: none;
+  border-radius: 50%;
+  color: #64748b;
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+.file-remove-btn:hover {
+  color: #dc2626;
+}
+
+.result-card {
+  margin-top: 24px;
+}
+.result-file-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f3460;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.result-file-header i.pdf {
+  color: #dc2626;
+  font-size: 1.15rem;
+}
+.result-file-header i.txt {
+  color: #0f3460;
+  font-size: 1.15rem;
+}
+.result-card :deep(.hasil-wrap) {
+  margin-top: 0;
 }

@@ -6,11 +6,6 @@
       <i :class="hasil.label === 'AI-Generated' ? 'bi bi-openai label-icon' : 'bi bi-person-check-fill label-icon'"></i>
       <div>
         <p class="label-judul">{{ hasil.label }}</p>
-        <p class="label-sub">
-          {{ hasil.label === 'AI-Generated'
-            ? 'Teks ini kemungkinan besar dihasilkan oleh model bahasa besar (LLM)'
-            : 'Teks ini kemungkinan besar ditulis oleh manusia' }}
-        </p>
       </div>
       <span class="label-persen">{{ hasil.confidence }}%</span>
     </div>

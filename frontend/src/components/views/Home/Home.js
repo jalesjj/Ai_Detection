@@ -1,6 +1,7 @@
 import axios from 'axios'
 import HasilDeteksi from '../../HasilDeteksi/HasilDeteksi.vue'
 import FiturStilometri from '../../FiturStilometri/FiturStilometri.vue'
+import { authHeaders } from '../../../utils/auth'
 
 export default {
   name: 'HomeView',
@@ -9,56 +10,114 @@ export default {
     return {
       mode: 'teks',
       inputText: '',
-      result: null,
+      uploadedFiles: [],
+      isDragging: false,
+      results: [],
       loading: false,
       error: null,
     }
   },
   methods: {
+    readTxtFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader()
+        reader.onload = (ev) => resolve(ev.target.result)
+        reader.onerror = () => reject(new Error('Failed to read .txt file'))
+        reader.readAsText(file)
+      })
+    },
+    async extractFileText(file) {
+      if (file.name.toLowerCase().endsWith('.txt')) {
+        return await this.readTxtFile(file)
+      }
+      if (file.name.toLowerCase().endsWith('.pdf')) {
+        const formData = new FormData()
+        formData.append('file', file)
+        const res = await axios.post('http://localhost:8000/api/upload', formData, {
+          headers: { 'Content-Type': 'multipart/form-data' }
+        })
+        return res.data.text
+      }
+      throw new Error('Unsupported file format')
+    },
     async predict() {
       this.loading = true
-      this.result = null
+      this.results = []
       this.error = null
       try {
-        const res = await axios.post('http://localhost:8000/api/predict', {
-          text: this.inputText
-        })
-        this.result = res.data
+        if (this.mode === 'teks') {
+          const res = await axios.post(
+            'http://localhost:8000/api/predict',
+            { text: this.inputText },
+            { headers: authHeaders() }
+          )
+          this.results = [{
+            fileName: null,
+            text: this.inputText,
+            result: res.data,
+            error: null,
+          }]
+        } else {
+          const batchResults = []
+          for (const file of this.uploadedFiles) {
+            try {
+              const text = await this.extractFileText(file)
+              const res = await axios.post(
+                'http://localhost:8000/api/predict',
+                { text, file_name: file.name },
+                { headers: authHeaders() }
+              )
+              batchResults.push({
+                fileName: file.name,
+                text,
+                result: res.data,
+                error: null,
+              })
+            } catch {
+              batchResults.push({
+                fileName: file.name,
+                text: '',
+                result: null,
+                error: `Gagal menganalisis file "${file.name}". Pastikan backend berjalan dan file valid.`,
+              })
+            }
+          }
+          this.results = batchResults
+        }
       } catch {
         this.error = 'Gagal menghubungi server. Pastikan backend sudah berjalan.'
       } finally {
         this.loading = false
       }
     },
-    async handleFile(e) {
-  const file = e.target.files[0]
-  if (!file) return
-
-  // Kalau .txt, baca langsung
-  if (file.name.endsWith('.txt')) {
-    const reader = new FileReader()
-    reader.onload = (ev) => { this.inputText = ev.target.result }
-    reader.readAsText(file)
-    return
-  }
-
-  // Kalau .pdf, kirim ke backend untuk diekstrak
-  if (file.name.endsWith('.pdf')) {
-    this.loading = true
-    this.error = null
-    try {
-      const formData = new FormData()
-      formData.append('file', file)
-      const res = await axios.post('http://localhost:8000/api/upload', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' }
+    addFiles(fileList) {
+      const validFiles = Array.from(fileList).filter((file) => {
+        const lower = file.name.toLowerCase()
+        return lower.endsWith('.txt') || lower.endsWith('.pdf')
       })
-      this.inputText = res.data.text
-    } catch {
-      this.error = 'Gagal membaca file PDF. Coba lagi.'
-    } finally {
-      this.loading = false
-    }
-  }
-}
+      for (const file of validFiles) {
+        const exists = this.uploadedFiles.some(
+          (f) => f.name === file.name && f.size === file.size
+        )
+        if (!exists) {
+          this.uploadedFiles.push(file)
+        }
+      }
+    },
+    handleFile(e) {
+      if (e.target.files && e.target.files.length) {
+        this.addFiles(e.target.files)
+      }
+      e.target.value = ''
+    },
+    handleDrop(e) {
+      this.isDragging = false
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+        this.addFiles(e.dataTransfer.files)
+      }
+    },
+    removeFile(index) {
+      this.uploadedFiles.splice(index, 1)
+    },
   }
 }
