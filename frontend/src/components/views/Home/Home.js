@@ -59,12 +59,15 @@ export default {
           }]
         } else {
           const batchResults = []
+          const batchId = this.uploadedFiles.length > 1
+            ? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`
+            : null
           for (const file of this.uploadedFiles) {
             try {
               const { text, pdf_path } = await this.extractFileText(file)
               const res = await axios.post(
                 'http://localhost:8000/api/predict',
-                { text, file_name: file.name, pdf_path },
+                { text, file_name: file.name, pdf_path, batch_id: batchId },
                 { headers: authHeaders() }
               )
               batchResults.push({

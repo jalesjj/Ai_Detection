@@ -43,6 +43,7 @@ class TextInput(BaseModel):
     text: str
     file_name: Optional[str] = None
     pdf_path: Optional[str] = None
+    batch_id: Optional[str] = None
 
 
 class AuthInput(BaseModel):
@@ -60,6 +61,7 @@ def on_startup():
     db = SessionLocal()
     try:
         db.execute(sql_text("ALTER TABLE detection_history ADD COLUMN IF NOT EXISTS pdf_path VARCHAR(500);"))
+        db.execute(sql_text("ALTER TABLE detection_history ADD COLUMN IF NOT EXISTS batch_id VARCHAR(64);"))
         db.commit()
         seed_default_users(db)
     finally:
@@ -152,6 +154,7 @@ def predict(
             user_id=current_user.id,
             file_name=input.file_name,
             pdf_path=input.pdf_path,
+            batch_id=input.batch_id,
             text_preview=teks_bersih,
             label=label_str,
             confidence=confidence,
@@ -190,6 +193,7 @@ def get_riwayat(
             "username": r.user.username if r.user else "-",
             "file_name": r.file_name,
             "has_pdf": bool(r.pdf_path and os.path.exists(os.path.join(UPLOAD_DIR, r.pdf_path))),
+            "batch_id": r.batch_id,
             "text_preview": r.text_preview,
             "label": r.label,
             "confidence": r.confidence,

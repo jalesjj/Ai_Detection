@@ -9,47 +9,53 @@
     <div v-else-if="items.length === 0" class="card">No detection history yet.</div>
 
     <div v-else class="history-list">
-      <div v-for="item in items" :key="item.id" class="card history-card">
-        <div class="history-top">
-          <div class="history-meta">
-            <span v-if="item.file_name" class="history-file">
-              <i :class="item.file_name.toLowerCase().endsWith('.pdf') ? 'bi bi-file-earmark-pdf-fill pdf-icon' : 'bi bi-file-earmark-text'"></i>
-              {{ item.file_name }}
-            </span>
-            <span v-else class="history-file">
-              <i class="bi bi-fonts"></i> Text Input
+      <div v-for="group in groupedItems" :key="group.key" class="card history-card">
+        <div
+          v-for="(item, idx) in group.items"
+          :key="item.id"
+          :class="['history-entry', { 'history-entry-divider': idx > 0 }]"
+        >
+          <div class="history-top">
+            <div class="history-meta">
+              <span v-if="item.file_name" class="history-file">
+                <i :class="item.file_name.toLowerCase().endsWith('.pdf') ? 'bi bi-file-earmark-pdf-fill pdf-icon' : 'bi bi-file-earmark-text'"></i>
+                {{ item.file_name }}
+              </span>
+              <span v-else class="history-file">
+                <i class="bi bi-fonts"></i> Text Input
+              </span>
+            </div>
+            <span :class="['history-label', item.label === 'AI-Generated' ? 'ai' : 'human']">
+              {{ item.label }} · {{ item.confidence }}%
             </span>
           </div>
-          <span :class="['history-label', item.label === 'AI-Generated' ? 'ai' : 'human']">
-            {{ item.label }} · {{ item.confidence }}%
-          </span>
-        </div>
 
-        <div class="history-actions">
-          <button
-            v-if="item.has_pdf"
-            type="button"
-            class="btn-action btn-pdf"
-            @click="openPdf(item.id)"
-          >
-            <i class="bi bi-file-earmark-pdf"></i> Lihat File PDF
-          </button>
-          <button
-            type="button"
-            class="btn-action"
-            @click="toggleExpand(item.id)"
-          >
-            <i :class="expandedIds[item.id] ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
-            {{ expandedIds[item.id] ? 'Sembunyikan Teks yang Dianalisis' : 'Lihat Teks yang Dianalisis' }}
-          </button>
-        </div>
+          <div class="history-actions">
+            <button
+              v-if="item.has_pdf"
+              type="button"
+              class="btn-action btn-pdf"
+              @click="openPdf(item.id)"
+            >
+              <i class="bi bi-file-earmark-pdf"></i> Lihat File PDF
+            </button>
+            <button
+              type="button"
+              class="btn-action"
+              @click="toggleExpand(item.id)"
+            >
+              <i :class="expandedIds[item.id] ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
+              {{ expandedIds[item.id] ? 'Sembunyikan Teks yang Dianalisis' : 'Lihat Teks yang Dianalisis' }}
+            </button>
+          </div>
 
-        <div v-if="expandedIds[item.id]" class="history-full-text">
-          {{ item.text_preview }}
+          <div v-if="expandedIds[item.id]" class="history-full-text">
+            {{ item.text_preview }}
+          </div>
         </div>
 
         <div class="history-footer">
-          <span>{{ formatDate(item.created_at) }}</span>
+          <span>{{ formatDate(group.created_at) }}</span>
         </div>
       </div>
     </div>
@@ -69,6 +75,33 @@ export default {
       loading: false,
       error: null,
     }
+  },
+  computed: {
+    groupedItems() {
+      const groups = []
+      const batchMap = {}
+      for (const item of this.items) {
+        if (item.batch_id) {
+          if (!batchMap[item.batch_id]) {
+            const group = {
+              key: `batch-${item.batch_id}`,
+              created_at: item.created_at,
+              items: [],
+            }
+            batchMap[item.batch_id] = group
+            groups.push(group)
+          }
+          batchMap[item.batch_id].items.push(item)
+        } else {
+          groups.push({
+            key: `single-${item.id}`,
+            created_at: item.created_at,
+            items: [item],
+          })
+        }
+      }
+      return groups
+    },
   },
   async mounted() {
     this.loading = true
@@ -137,6 +170,11 @@ export default {
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+.history-entry-divider {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
 }
 .history-top {
   display: flex;

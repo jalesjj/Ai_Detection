@@ -32,6 +32,7 @@ class DetectionHistory(Base):
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     file_name = Column(String(255), nullable=True)
     pdf_path = Column(String(500), nullable=True)
+    batch_id = Column(String(64), nullable=True)
     text_preview = Column(Text, nullable=False)
     label = Column(String(50), nullable=False)
     confidence = Column(Float, nullable=False)
