@@ -49,6 +49,17 @@ export async function register(username, password) {
   return res.data.user
 }
 
+export async function updateProfile(payload) {
+  const res = await axios.put(`${API_URL}/api/auth/profile`, payload, {
+    headers: authHeaders(),
+  })
+  authState.token = res.data.access_token
+  authState.user = res.data.user
+  localStorage.setItem('auth_token', res.data.access_token)
+  localStorage.setItem('auth_user', JSON.stringify(res.data.user))
+  return res.data.user
+}
+
 export function logout() {
   authState.token = null
   authState.user = null

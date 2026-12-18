@@ -1,7 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import Home from '../components/views/Home/Home.vue'
-import Riwayat from '../components/views/Riwayat.vue'
-import { isLoggedIn } from '../utils/auth'
+import Riwayat from '../components/views/Riwayat/Riwayat.vue'
+import AdminModels from '../components/views/AdminModels/AdminModels.vue'
+import { isLoggedIn, isAdmin } from '../utils/auth'
 
 const routes = [
   { path: '/', component: Home },
@@ -9,6 +10,11 @@ const routes = [
     path: '/riwayat',
     component: Riwayat,
     meta: { requiresAuth: true },
+  },
+  {
+    path: '/admin/models',
+    component: AdminModels,
+    meta: { requiresAuth: true, requiresAdmin: true },
   },
 ]
 
@@ -19,6 +25,8 @@ const router = createRouter({
 
 router.beforeEach((to, from, next) => {
   if (to.meta.requiresAuth && !isLoggedIn()) {
+    next('/')
+  } else if (to.meta.requiresAdmin && !isAdmin()) {
     next('/')
   } else {
     next()

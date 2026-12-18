@@ -1,20 +1,12 @@
-Buka 2 terminal terpisah di folder project website:
+Di folder AiDetector, jalankan:
 
-1. Jalankan Backend (FastAPI)
+Menjalankan di background:
+docker compose up -d
 
-cd Backend
-uvicorn main:app --reload
+Jika ada perubahan di Dockerfile atau requirements.txt / package.json:
+docker compose up -d --build
 
-(Jika pakai virtual environment, aktifkan dulu .venv\Scripts\activate sebelum menjalankan uvicorn.) 
+Menghentikan:
+docker compose down
 
-Backend berjalan di http://127.0.0.1:8000.
-
-2. Jalankan Frontend (Vue)
-
-cd frontend
-npm run serve
-
-Frontend berjalan di http://localhost:8080.
-
-atau lebih cepat
-.\run.bat
+Setelah jalan, buka http://localhost:8080 di browser.

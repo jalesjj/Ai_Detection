@@ -10,6 +10,13 @@
         <i class="bi bi-clock-history nav-icon"></i> Detection History
       </router-link>
     </div>
+
+    <div v-if="adminUser" class="nav-section">
+      <p class="nav-label">ADMIN</p>
+      <router-link to="/admin/models" class="nav-item">
+        <i class="bi bi-cpu nav-icon"></i> Models
+      </router-link>
+    </div>
   </div>
 </template>
 

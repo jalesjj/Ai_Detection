@@ -12,7 +12,8 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from sqlalchemy import text as sql_text
 from sqlalchemy.orm import Session
-from feature_extractor import ekstrak_semua_fitur
+import stilometri_v1
+import stilometri_v2
 from database import Base, engine, SessionLocal, get_db, User, DetectionHistory
 from auth import (
     hash_password,
@@ -23,11 +24,11 @@ from auth import (
     seed_default_users,
 )
 
-MODEL_PATH = "models/rf_stilometri_no_contraction.pkl"
-KOLOM_PATH = "models/rf_kolom_fitur_no_contraction.pkl"
-
-model = joblib.load(MODEL_PATH)
-kolom = joblib.load(KOLOM_PATH)
+STILOMETRI_MODELS = {
+    "v1": stilometri_v1,
+    "v2": stilometri_v2,
+}
+ACTIVE_STILOMETRI_VERSION = "v1"
 
 app = FastAPI(title="Detektor AI", version="1.0.0")
 
@@ -49,6 +50,16 @@ class TextInput(BaseModel):
 class AuthInput(BaseModel):
     username: str
     password: str
+
+
+class ProfileUpdateInput(BaseModel):
+    new_username: Optional[str] = None
+    current_password: Optional[str] = None
+    new_password: Optional[str] = None
+
+
+class ModelSelectInput(BaseModel):
+    version: str
 
 
 UPLOAD_DIR = "uploads"
@@ -112,6 +123,37 @@ def me(current_user: User = Depends(get_current_user)):
     return {"id": current_user.id, "username": current_user.username, "role": current_user.role}
 
 
+@app.put("/api/auth/profile")
+def update_profile(
+    payload: ProfileUpdateInput,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    if payload.new_username is not None and payload.new_username.strip():
+        new_name = payload.new_username.strip()
+        if len(new_name) < 3:
+            raise HTTPException(status_code=400, detail="Username minimal 3 karakter")
+        existing = db.query(User).filter(User.username == new_name, User.id != current_user.id).first()
+        if existing:
+            raise HTTPException(status_code=400, detail="Username sudah dipakai")
+        current_user.username = new_name
+
+    if payload.new_password:
+        if not payload.current_password or not verify_password(payload.current_password, current_user.password_hash):
+            raise HTTPException(status_code=400, detail="Password lama salah")
+        if len(payload.new_password) < 4:
+            raise HTTPException(status_code=400, detail="Password baru minimal 4 karakter")
+        current_user.password_hash = hash_password(payload.new_password)
+
+    db.commit()
+    db.refresh(current_user)
+    token = create_access_token(current_user)
+    return {
+        "access_token": token,
+        "user": {"id": current_user.id, "username": current_user.username, "role": current_user.role},
+    }
+
+
 @app.post("/api/upload")
 async def upload_pdf(file: UploadFile = File(...)):
     contents = await file.read()
@@ -138,16 +180,13 @@ def predict(
     db: Session = Depends(get_db),
 ):
     teks_bersih = re.sub(r'\s+', ' ', input.text).strip()
-    fitur = ekstrak_semua_fitur(teks_bersih)
-    df = pd.DataFrame([fitur])[kolom]
-    THRESHOLD = 0.6
-    proba = model.predict_proba(df)[0]
-    skor_ai = float(proba[1])
-    label = 1 if skor_ai >= THRESHOLD else 0
-    confidence = round(float(max(proba)) * 100, 2)
-    label_str = "AI-Generated" if label == 1 else "Human-Written"
-    prob_human = round(float(proba[0]) * 100, 2)
-    prob_ai = round(float(proba[1]) * 100, 2)
+    active_model = STILOMETRI_MODELS[ACTIVE_STILOMETRI_VERSION]
+    hasil = active_model.predict(teks_bersih)
+    label_str = hasil["label"]
+    confidence = hasil["confidence"]
+    prob_human = hasil["prob_human"]
+    prob_ai = hasil["prob_ai"]
+    fitur = hasil["fitur"]
 
     if current_user:
         history = DetectionHistory(
@@ -172,6 +211,8 @@ def predict(
             "prob_ai": prob_ai,
         },
         "fitur": fitur,
+        "model_version": hasil["model_version"],
+        "model_accuracy": hasil["model_accuracy"],
     }
 
 
@@ -222,3 +263,55 @@ def get_riwayat_pdf(
     if not os.path.exists(file_path):
         raise HTTPException(status_code=404, detail="PDF file missing on server")
     return FileResponse(file_path, media_type="application/pdf", filename=row.file_name or "document.pdf")
+
+
+@app.get("/api/admin/models")
+def get_admin_models(current_user: User = Depends(get_current_user)):
+    if current_user.role != "admin":
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Admin access required")
+    active_info = STILOMETRI_MODELS[ACTIVE_STILOMETRI_VERSION].get_info()
+    return [
+        {
+            "id": 1,
+            "tag": "Model 1",
+            "name": "Stilometri",
+            "status": "Active",
+            "active_version": ACTIVE_STILOMETRI_VERSION,
+            "available_versions": [
+                stilometri_v1.get_info(),
+                stilometri_v2.get_info(),
+            ],
+            "accuracy": active_info["accuracy"],
+            "model_file": active_info["model_file"],
+            "features_count": active_info["features_count"],
+            "threshold": active_info["threshold"],
+        },
+        {
+            "id": 2,
+            "tag": "Model 2",
+            "name": "BERT + CRF",
+            "status": "Not Built Yet",
+            "accuracy": "-",
+            "model_file": "-",
+            "features_count": 0,
+            "threshold": None,
+        },
+    ]
+
+
+@app.post("/api/admin/models/select")
+def select_admin_model(
+    payload: ModelSelectInput,
+    current_user: User = Depends(get_current_user),
+):
+    global ACTIVE_STILOMETRI_VERSION
+    if current_user.role != "admin":
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Admin access required")
+    if payload.version not in STILOMETRI_MODELS:
+        raise HTTPException(status_code=400, detail="Versi model tidak valid. Pilih 'v1' atau 'v2'.")
+    ACTIVE_STILOMETRI_VERSION = payload.version
+    return {
+        "message": f"Model 1 berhasil diganti ke {payload.version}",
+        "active_version": ACTIVE_STILOMETRI_VERSION,
+        "info": STILOMETRI_MODELS[ACTIVE_STILOMETRI_VERSION].get_info(),
+    }

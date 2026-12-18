@@ -83,15 +83,12 @@
         <div class="model-grid">
           <div class="card model-card">
             <span class="model-tag">Model 1</span>
-            <h3 class="model-nama">Random Forest (Stylometry)</h3>
-            <p class="model-hasil">
-              {{ item.result.label }} · <strong>{{ item.result.confidence }}%</strong>
-            </p>
+            <h3 class="model-nama">Stilometri ({{ item.result.model_version || 'v1' }})</h3>
+            <p class="model-accuracy">Accuracy: <strong>{{ item.result.model_accuracy || '89.87%' }}</strong></p>
           </div>
           <div class="card model-card model-placeholder">
             <span class="model-tag">Model 2</span>
-            <h3 class="model-nama">Algorithm 2 (not built yet)</h3>
-            <p class="model-hasil">-</p>
+            <h3 class="model-nama">BERT + CRF (not built yet)</h3>
           </div>
         </div>
 
