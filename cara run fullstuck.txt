@@ -6,6 +6,12 @@ docker compose up -d
 Jika ada perubahan di Dockerfile atau requirements.txt / package.json:
 docker compose up -d --build
 
+perbarui di bagian BE:
+docker compose restart backend
+
+perbarui dibagian FE:
+docker compose restart frontend
+
 Menghentikan:
 docker compose down
 

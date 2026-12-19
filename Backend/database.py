@@ -43,6 +43,16 @@ class DetectionHistory(Base):
     user = relationship("User", back_populates="histories")
 
 
+class ModelVersionSetting(Base):
+    __tablename__ = "model_version_settings"
+
+    id = Column(Integer, primary_key=True, index=True)
+    model_group = Column(String(50), nullable=False, default="stilometri")
+    version = Column(String(20), unique=True, index=True, nullable=False)
+    status = Column(String(20), nullable=False, default="nonaktif")
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+
 def get_db():
     db = SessionLocal()
     try:

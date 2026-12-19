@@ -4,8 +4,8 @@ from feature_extractor import ekstrak_semua_fitur
 
 MODEL_VERSION = "v1"
 MODEL_NAME = "Stilometri"
-MODEL_PATH = "models/rf_stilometri_no_contraction.pkl"
-KOLOM_PATH = "models/rf_kolom_fitur_no_contraction.pkl"
+MODEL_PATH = "models/stilometri/rf_stilometri_no_contraction.pkl"
+KOLOM_PATH = "models/stilometri/rf_kolom_fitur_no_contraction.pkl"
 THRESHOLD = 0.6
 ACCURACY = "89.87%"
 

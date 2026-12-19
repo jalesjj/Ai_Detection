@@ -14,7 +14,8 @@ from sqlalchemy import text as sql_text
 from sqlalchemy.orm import Session
 import stilometri_v1
 import stilometri_v2
-from database import Base, engine, SessionLocal, get_db, User, DetectionHistory
+import stilometri_v3
+from database import Base, engine, SessionLocal, get_db, User, DetectionHistory, ModelVersionSetting
 from auth import (
     hash_password,
     verify_password,
@@ -27,6 +28,7 @@ from auth import (
 STILOMETRI_MODELS = {
     "v1": stilometri_v1,
     "v2": stilometri_v2,
+    "v3": stilometri_v3,
 }
 ACTIVE_STILOMETRI_VERSION = "v1"
 
@@ -67,6 +69,7 @@ UPLOAD_DIR = "uploads"
 
 @app.on_event("startup")
 def on_startup():
+    global ACTIVE_STILOMETRI_VERSION
     os.makedirs(UPLOAD_DIR, exist_ok=True)
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
@@ -75,6 +78,26 @@ def on_startup():
         db.execute(sql_text("ALTER TABLE detection_history ADD COLUMN IF NOT EXISTS batch_id VARCHAR(64);"))
         db.commit()
         seed_default_users(db)
+
+        for ver in STILOMETRI_MODELS.keys():
+            exists = db.query(ModelVersionSetting).filter(ModelVersionSetting.version == ver).first()
+            if not exists:
+                db.add(ModelVersionSetting(model_group="stilometri", version=ver, status="nonaktif"))
+        db.commit()
+
+        active_row = (
+            db.query(ModelVersionSetting)
+            .filter(ModelVersionSetting.model_group == "stilometri", ModelVersionSetting.status == "aktif")
+            .first()
+        )
+        if active_row and active_row.version in STILOMETRI_MODELS:
+            ACTIVE_STILOMETRI_VERSION = active_row.version
+        else:
+            v1_row = db.query(ModelVersionSetting).filter(ModelVersionSetting.version == "v1").first()
+            if v1_row:
+                v1_row.status = "aktif"
+                db.commit()
+            ACTIVE_STILOMETRI_VERSION = "v1"
     finally:
         db.close()
 
@@ -280,6 +303,7 @@ def get_admin_models(current_user: User = Depends(get_current_user)):
             "available_versions": [
                 stilometri_v1.get_info(),
                 stilometri_v2.get_info(),
+                stilometri_v3.get_info(),
             ],
             "accuracy": active_info["accuracy"],
             "model_file": active_info["model_file"],
@@ -303,12 +327,19 @@ def get_admin_models(current_user: User = Depends(get_current_user)):
 def select_admin_model(
     payload: ModelSelectInput,
     current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
 ):
     global ACTIVE_STILOMETRI_VERSION
     if current_user.role != "admin":
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Admin access required")
     if payload.version not in STILOMETRI_MODELS:
-        raise HTTPException(status_code=400, detail="Versi model tidak valid. Pilih 'v1' atau 'v2'.")
+        raise HTTPException(status_code=400, detail="Versi model tidak valid. Pilih 'v1', 'v2', atau 'v3'.")
+
+    rows = db.query(ModelVersionSetting).filter(ModelVersionSetting.model_group == "stilometri").all()
+    for row in rows:
+        row.status = "aktif" if row.version == payload.version else "nonaktif"
+    db.commit()
+
     ACTIVE_STILOMETRI_VERSION = payload.version
     return {
         "message": f"Model 1 berhasil diganti ke {payload.version}",
