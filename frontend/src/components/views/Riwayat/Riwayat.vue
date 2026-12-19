@@ -5,9 +5,32 @@
       <h1>Detection History</h1>
     </div>
 
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <i class="bi bi-search"></i>
+        <input
+          v-model="searchQuery"
+          type="text"
+          placeholder="Cari nama file atau teks..."
+          class="search-input"
+        />
+      </div>
+      <div class="filter-tabs">
+        <button
+          v-for="opt in ['All', 'AI-Generated', 'Human-Written']"
+          :key="opt"
+          :class="['filter-tab', { active: labelFilter === opt }]"
+          @click="labelFilter = opt"
+        >
+          {{ opt === 'All' ? 'Semua' : opt }}
+        </button>
+      </div>
+    </div>
+
     <div v-if="loading" class="card">Loading history...</div>
     <div v-else-if="error" class="error-box">{{ error }}</div>
     <div v-else-if="items.length === 0" class="card">No detection history yet.</div>
+    <div v-else-if="groupedItems.length === 0" class="card">Tidak ada riwayat yang cocok dengan filter.</div>
 
     <div v-else class="history-list">
       <div v-for="group in groupedItems" :key="group.key" class="card history-card">
@@ -47,6 +70,13 @@
             >
               <i :class="expandedIds[item.id] ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
               {{ expandedIds[item.id] ? 'Sembunyikan Teks yang Dianalisis' : 'Lihat Teks yang Dianalisis' }}
+            </button>
+            <button
+              type="button"
+              class="btn-action btn-delete"
+              @click="deleteItem(item.id)"
+            >
+              <i class="bi bi-trash"></i> Hapus
             </button>
           </div>
 

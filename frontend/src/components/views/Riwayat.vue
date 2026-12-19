@@ -4,9 +4,32 @@
       <h1>Detection History</h1>
     </div>
 
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <i class="bi bi-search"></i>
+        <input
+          v-model="searchQuery"
+          type="text"
+          placeholder="Cari nama file atau teks..."
+          class="search-input"
+        />
+      </div>
+      <div class="filter-tabs">
+        <button
+          v-for="opt in ['All', 'AI-Generated', 'Human-Written']"
+          :key="opt"
+          :class="['filter-tab', { active: labelFilter === opt }]"
+          @click="labelFilter = opt"
+        >
+          {{ opt === 'All' ? 'Semua' : opt }}
+        </button>
+      </div>
+    </div>
+
     <div v-if="loading" class="card">Loading history...</div>
     <div v-else-if="error" class="error-box">{{ error }}</div>
     <div v-else-if="items.length === 0" class="card">No detection history yet.</div>
+    <div v-else-if="groupedItems.length === 0" class="card">Tidak ada riwayat yang cocok dengan filter.</div>
 
     <div v-else class="history-list">
       <div v-for="group in groupedItems" :key="group.key" class="card history-card">
@@ -47,6 +70,13 @@
               <i :class="expandedIds[item.id] ? 'bi bi-eye-slash' : 'bi bi-eye'"></i>
               {{ expandedIds[item.id] ? 'Sembunyikan Teks yang Dianalisis' : 'Lihat Teks yang Dianalisis' }}
             </button>
+            <button
+              type="button"
+              class="btn-action btn-delete"
+              @click="deleteItem(item.id)"
+            >
+              <i class="bi bi-trash"></i> Hapus
+            </button>
           </div>
 
           <div v-if="expandedIds[item.id]" class="history-full-text">
@@ -72,15 +102,28 @@ export default {
     return {
       items: [],
       expandedIds: {},
+      searchQuery: '',
+      labelFilter: 'All',
       loading: false,
       error: null,
     }
   },
   computed: {
+    filteredItems() {
+      const q = this.searchQuery.trim().toLowerCase()
+      return this.items.filter((item) => {
+        const matchLabel = this.labelFilter === 'All' || item.label === this.labelFilter
+        const matchQuery =
+          !q ||
+          (item.file_name && item.file_name.toLowerCase().includes(q)) ||
+          (item.text_preview && item.text_preview.toLowerCase().includes(q))
+        return matchLabel && matchQuery
+      })
+    },
     groupedItems() {
       const groups = []
       const batchMap = {}
-      for (const item of this.items) {
+      for (const item of this.filteredItems) {
         if (item.batch_id) {
           if (!batchMap[item.batch_id]) {
             const group = {
@@ -130,6 +173,17 @@ export default {
         window.open(url, '_blank')
       } catch {
         alert('Gagal membuka file PDF.')
+      }
+    },
+    async deleteItem(id) {
+      if (!confirm('Hapus riwayat ini?')) return
+      try {
+        await axios.delete(`http://localhost:8000/api/riwayat/${id}`, {
+          headers: authHeaders(),
+        })
+        this.items = this.items.filter((item) => item.id !== id)
+      } catch {
+        alert('Gagal menghapus riwayat.')
       }
     },
     formatDate(iso) {
@@ -243,6 +297,63 @@ export default {
 }
 .btn-pdf:hover {
   background: #fee2e2;
+}
+.btn-delete {
+  color: #dc2626;
+  border-color: #fecaca;
+  background: #ffffff;
+}
+.btn-delete:hover {
+  background: #fef2f2;
+}
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 220px;
+}
+.search-wrap i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #64748b;
+}
+.search-input {
+  width: 100%;
+  padding: 9px 12px 9px 36px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 0.88rem;
+}
+.filter-tabs {
+  display: flex;
+  gap: 6px;
+  background: #e2e8f0;
+  padding: 3px;
+  border-radius: 8px;
+}
+.filter-tab {
+  border: none;
+  background: transparent;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+}
+.filter-tab.active {
+  background: #0f3460;
+  color: #ffffff;
 }
 .history-full-text {
   font-size: 0.88rem;

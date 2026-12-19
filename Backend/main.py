@@ -288,6 +288,28 @@ def get_riwayat_pdf(
     return FileResponse(file_path, media_type="application/pdf", filename=row.file_name or "document.pdf")
 
 
+@app.delete("/api/riwayat/{history_id}")
+def delete_riwayat(
+    history_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    row = (
+        db.query(DetectionHistory)
+        .filter(DetectionHistory.id == history_id, DetectionHistory.user_id == current_user.id)
+        .first()
+    )
+    if not row:
+        raise HTTPException(status_code=404, detail="History not found")
+    if row.pdf_path:
+        file_path = os.path.join(UPLOAD_DIR, row.pdf_path)
+        if os.path.exists(file_path):
+            os.remove(file_path)
+    db.delete(row)
+    db.commit()
+    return {"message": "Deleted"}
+
+
 @app.get("/api/admin/models")
 def get_admin_models(current_user: User = Depends(get_current_user)):
     if current_user.role != "admin":

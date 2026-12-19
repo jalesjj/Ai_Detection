@@ -7,15 +7,28 @@ export default {
     return {
       items: [],
       expandedIds: {},
+      searchQuery: '',
+      labelFilter: 'All',
       loading: false,
       error: null,
     }
   },
   computed: {
+    filteredItems() {
+      const q = this.searchQuery.trim().toLowerCase()
+      return this.items.filter((item) => {
+        const matchLabel = this.labelFilter === 'All' || item.label === this.labelFilter
+        const matchQuery =
+          !q ||
+          (item.file_name && item.file_name.toLowerCase().includes(q)) ||
+          (item.text_preview && item.text_preview.toLowerCase().includes(q))
+        return matchLabel && matchQuery
+      })
+    },
     groupedItems() {
       const groups = []
       const batchMap = {}
-      for (const item of this.items) {
+      for (const item of this.filteredItems) {
         if (item.batch_id) {
           if (!batchMap[item.batch_id]) {
             const group = {
@@ -65,6 +78,17 @@ export default {
         window.open(url, '_blank')
       } catch {
         alert('Gagal membuka file PDF.')
+      }
+    },
+    async deleteItem(id) {
+      if (!confirm('Hapus riwayat ini?')) return
+      try {
+        await axios.delete(`http://localhost:8000/api/riwayat/${id}`, {
+          headers: authHeaders(),
+        })
+        this.items = this.items.filter((item) => item.id !== id)
+      } catch {
+        alert('Gagal menghapus riwayat.')
       }
     },
     formatDate(iso) {
