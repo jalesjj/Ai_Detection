@@ -76,13 +76,13 @@
         <!-- Perbandingan 2 Model -->
         <div class="model-grid">
           <div class="card model-card">
-            <span class="model-tag">Model 1</span>
-            <h3 class="model-nama">Stilometri ({{ item.result.model_version || 'v1' }})</h3>
+            <span class="model-tag">Engine 1</span>
+            <h3 class="model-nama">AiDetector Engine ({{ item.result.model_version || 'v1' }})</h3>
             <p class="model-accuracy">Accuracy: <strong>{{ item.result.model_accuracy || '89.87%' }}</strong></p>
           </div>
           <div class="card model-card model-placeholder">
-            <span class="model-tag">Model 2</span>
-            <h3 class="model-nama">BERT + CRF (not built yet)</h3>
+            <span class="model-tag">Engine 2</span>
+            <h3 class="model-nama">Next-Gen Engine (Coming Soon)</h3>
           </div>
         </div>
 

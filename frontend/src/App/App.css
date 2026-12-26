@@ -28,6 +28,7 @@ html, body {
   width: 100%;
   min-height: 100vh;
   background: var(--nb-peach);
+  overflow-x: clip;
   transition: background-color 0.2s ease;
 }
 .app-layout.theme-peach {
