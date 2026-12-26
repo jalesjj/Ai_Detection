@@ -1,43 +1,70 @@
-
-
-.fitur-wrap { margin-top: 28px; }
+.fitur-wrap {
+  margin-top: 28px;
+}
 
 .fitur-wrap h3 {
-  font-size: 1rem;
-  color: #0f3460;
+  font-family: 'Archivo Black', 'Space Grotesk', sans-serif;
+  font-size: 1.05rem;
+  color: #111111;
   margin-bottom: 16px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .fitur-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+  gap: 14px;
 }
 
 .fitur-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  background: #FFFFFF;
+  border: 2px solid #111111;
+  border-radius: 20px;
   padding: 16px;
-  box-shadow: 0 1px 4px rgba(15, 52, 96, 0.04);
+  box-shadow: 3px 3px 0px #111111;
+}
+
+.fitur-card:nth-child(4n + 1) {
+  background: #FFCA7A;
+}
+.fitur-card:nth-child(4n + 2) {
+  background: #B5F279;
+}
+.fitur-card:nth-child(4n + 3) {
+  background: #FFA6E8;
+}
+.fitur-card:nth-child(4n + 4) {
+  background: #7EC8E3;
 }
 
 .fitur-nama {
   font-size: 0.78rem;
-  color: #64748b;
-  font-weight: 600;
+  color: #111111;
+  font-weight: 700;
   margin-bottom: 8px;
 }
 
 .fitur-nilai {
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: #0f3460;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #111111;
+  font-variant-numeric: tabular-nums;
   margin-bottom: 4px;
 }
 
 .fitur-ket {
   font-size: 0.75rem;
-  color: #64748b;
+  font-weight: 600;
+  color: #111111;
+}
+
+@media (max-width: 1024px) {
+  .fitur-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .fitur-grid {
+    grid-template-columns: 1fr;
+  }
 }

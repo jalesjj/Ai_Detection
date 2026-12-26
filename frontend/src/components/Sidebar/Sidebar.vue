@@ -3,7 +3,7 @@
   <div class="sidebar">
     <div class="nav-section">
       <p class="nav-label">NAVIGATION</p>
-      <router-link to="/" class="nav-item">
+      <router-link to="/dashboard" class="nav-item">
         <i class="bi bi-file-earmark-break"></i> Essay Detection
       </router-link>
       <router-link v-if="loggedIn" to="/riwayat" class="nav-item">

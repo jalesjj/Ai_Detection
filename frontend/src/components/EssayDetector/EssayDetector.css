@@ -1,0 +1,320 @@
+.card {
+  background: #FFFFFF;
+  border: 2px solid #111111;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 4px 4px 0px #111111;
+}
+.card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.card-title-row h2 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #111111;
+}
+
+.tab-group {
+  display: flex;
+  gap: 8px;
+  background: transparent;
+  padding: 0;
+}
+.tab {
+  padding: 7px 16px;
+  border: 2px solid #111111;
+  background: #FFFFFF;
+  color: #111111;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 2px 2px 0px #111111;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+.tab:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px #111111;
+}
+.tab.active {
+  background: #B5F279;
+  color: #111111;
+}
+
+textarea {
+  width: 100%;
+  background: #FFFDF5;
+  border: 2px solid #111111;
+  border-radius: 18px;
+  color: #111111;
+  padding: 16px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  resize: vertical;
+  font-family: inherit;
+}
+textarea:focus {
+  outline: none;
+  background: #FFFFFF;
+  box-shadow: 3px 3px 0px #111111;
+}
+
+.dropzone {
+  border: 2px dashed #111111;
+  background: #FFCA7A;
+  border-radius: 20px;
+  padding: 44px 24px;
+  text-align: center;
+  cursor: pointer;
+  color: #111111;
+  font-weight: 700;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.dropzone:hover {
+  background: #FFD894;
+}
+.drop-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 10px;
+  color: #111111;
+}
+.drop-sub {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #111111;
+  opacity: 0.8;
+  margin-top: 6px;
+}
+
+.char-count {
+  text-align: right;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #111111;
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-analisis {
+  margin-top: 16px;
+  width: 100%;
+  padding: 14px 20px;
+  background: #1E1E1E;
+  color: #FFFFFF;
+  border: 2px solid #111111;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 3px 3px 0px #111111;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.btn-analisis:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #111111;
+}
+.btn-analisis:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px #111111;
+}
+.btn-analisis:disabled {
+  background: #E4E4E7;
+  color: #71717A;
+  border-color: #111111;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.error-box {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: #FF7E5F;
+  border: 2px solid #111111;
+  color: #111111;
+  font-weight: 700;
+  border-radius: 16px;
+  box-shadow: 3px 3px 0px #111111;
+}
+
+.model-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+.model-card {
+  padding: 18px 20px;
+  background: #FFCA7A;
+  border-radius: 20px;
+  box-shadow: 3px 3px 0px #111111;
+}
+.model-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #111111;
+  background: #FBF982;
+  border: 2px solid #111111;
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.model-nama {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111111;
+  margin-bottom: 6px;
+}
+.model-accuracy {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #111111;
+  font-variant-numeric: tabular-nums;
+}
+.model-placeholder {
+  background: #FFA6E8;
+  border-style: dashed;
+}
+
+.teks-hasil-card {
+  margin-top: 20px;
+  background: #FFFDF5;
+  border-radius: 20px;
+  box-shadow: 3px 3px 0px #111111;
+}
+.teks-hasil-judul {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #111111;
+  margin-bottom: 10px;
+}
+.teks-hasil-isi {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #111111;
+  max-height: 220px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+.dropzone-has-files {
+  padding: 24px;
+}
+.dropzone-dragging {
+  background: #B5F279;
+}
+.file-preview-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.file-preview-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 128px;
+  padding: 14px 10px 10px;
+  background: #FFFFFF;
+  border: 2px solid #111111;
+  border-radius: 16px;
+  box-shadow: 3px 3px 0px #111111;
+  cursor: default;
+}
+.file-preview-icon {
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+}
+.file-preview-icon.pdf {
+  color: #FF7E5F;
+}
+.file-preview-icon.txt {
+  color: #111111;
+}
+.file-preview-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #111111;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+}
+.file-remove-btn {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FF7E5F;
+  border: 2px solid #111111;
+  border-radius: 50%;
+  color: #111111;
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+.file-remove-btn:hover {
+  background: #111111;
+  color: #FFFFFF;
+}
+
+.result-card {
+  margin-top: 24px;
+  background: #FFFFFF;
+}
+.result-file-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #111111;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #111111;
+}
+.result-file-header i.pdf {
+  color: #FF7E5F;
+  font-size: 1.2rem;
+}
+.result-file-header i.txt {
+  color: #111111;
+  font-size: 1.2rem;
+}
+.result-card :deep(.hasil-wrap) {
+  margin-top: 0;
+}
+
+@media (max-width: 768px) {
+  .card {
+    padding: 16px;
+    border-radius: 20px;
+    box-shadow: 3px 3px 0px #111111;
+  }
+  .card-title-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .model-grid {
+    grid-template-columns: 1fr;
+  }
+  .dropzone {
+    padding: 28px 16px;
+  }
+}

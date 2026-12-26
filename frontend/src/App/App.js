@@ -45,6 +45,9 @@ export default {
           await login(this.username, this.password)
         }
         this.showModal = false
+        if (this.$route.path === '/') {
+          this.$router.push('/dashboard')
+        }
       } catch (err) {
         this.authError = err.response?.data?.detail || 'Authentication failed'
       } finally {

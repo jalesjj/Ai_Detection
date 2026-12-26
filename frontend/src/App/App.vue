@@ -1,7 +1,7 @@
 <template>
   <div class="app-layout">
-    <Sidebar />
-    <div class="main-content">
+    <Sidebar v-if="loggedIn" />
+    <div :class="['main-content', { 'guest-layout': !loggedIn }]">
       <header class="top-header">
         <div class="header-left">
           <span class="header-brand">AiDetector</span>
