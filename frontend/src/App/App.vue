@@ -1,5 +1,5 @@
 <template>
-  <div class="app-layout">
+  <div :class="['app-layout', $route.path === '/riwayat' ? 'theme-lime' : ($route.path === '/admin/models' || $route.path === '/') ? 'theme-pink' : 'theme-peach']">
     <Sidebar v-if="loggedIn" />
     <div :class="['main-content', { 'guest-layout': !loggedIn }]">
       <header class="top-header">

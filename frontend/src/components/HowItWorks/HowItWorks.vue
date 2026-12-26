@@ -248,12 +248,10 @@
             <div class="rate-card fp">
               <span class="rate-title">False Positive Rate</span>
               <span class="rate-value">{{ metrics.fpr }}%</span>
-              <span class="rate-sub">{{ metrics.fpCount }} human texts flagged as AI</span>
             </div>
             <div class="rate-card fn">
               <span class="rate-title">False Negative Rate</span>
               <span class="rate-value">{{ metrics.fnr }}%</span>
-              <span class="rate-sub">{{ metrics.fnCount }} AI texts slipped through</span>
             </div>
           </div>
 

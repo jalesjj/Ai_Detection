@@ -1,9 +1,9 @@
 .card {
-  background: #FFFFFF;
-  border: 2px solid #111111;
-  border-radius: 24px;
+  background: #BAFCA2;
+  border: 2px solid #000000;
+  border-radius: 28px;
   padding: 24px;
-  box-shadow: 4px 4px 0px #111111;
+  box-shadow: 4px 6px 0px #000000;
 }
 .card-title-row {
   display: flex;
@@ -13,9 +13,11 @@
   margin-bottom: 16px;
 }
 .card-title-row h2 {
-  font-size: 1.08rem;
+  font-family: 'Lexend Mega', 'Public Sans', sans-serif;
+  font-size: 1.1rem;
   font-weight: 700;
-  color: #111111;
+  letter-spacing: -0.03em;
+  color: #000000;
 }
 
 .tab-group {
@@ -25,70 +27,76 @@
   padding: 0;
 }
 .tab {
-  padding: 7px 16px;
-  border: 2px solid #111111;
+  padding: 8px 18px;
+  border: 2px solid #000000;
   background: #FFFFFF;
-  color: #111111;
+  color: #000000;
   border-radius: 999px;
   cursor: pointer;
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: 700;
-  box-shadow: 2px 2px 0px #111111;
+  box-shadow: 3px 4px 0px #000000;
   transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
 }
 .tab:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0px #111111;
+  box-shadow: 4px 5px 0px #000000;
+}
+.tab:active {
+  transform: translate(3px, 4px);
+  box-shadow: 0px 0px 0px #000000;
 }
 .tab.active {
-  background: #B5F279;
-  color: #111111;
+  background: #FDFD96;
+  color: #000000;
 }
 
 textarea {
   width: 100%;
   background: #FFFDF5;
-  border: 2px solid #111111;
-  border-radius: 18px;
-  color: #111111;
+  border: 2px solid #000000;
+  border-radius: 20px;
+  color: #000000;
   padding: 16px;
   font-size: 0.95rem;
-  font-weight: 500;
+  font-weight: 600;
   resize: vertical;
   font-family: inherit;
+  box-shadow: 3px 4px 0px #000000;
 }
 textarea:focus {
   outline: none;
   background: #FFFFFF;
-  box-shadow: 3px 3px 0px #111111;
+  box-shadow: 4px 6px 0px #000000;
 }
 
 .dropzone {
-  border: 2px dashed #111111;
-  background: #FFCA7A;
-  border-radius: 20px;
+  border: 2px dashed #000000;
+  background: #FFB2EF;
+  border-radius: 22px;
   padding: 44px 24px;
   text-align: center;
   cursor: pointer;
-  color: #111111;
+  color: #000000;
   font-weight: 700;
+  box-shadow: 4px 6px 0px #000000;
   transition: transform 0.12s ease, background 0.15s ease;
 }
 .dropzone:hover {
-  background: #FFD894;
+  background: #FFC2F5;
 }
 .drop-icon {
   font-size: 2.5rem;
   display: block;
   margin-bottom: 10px;
-  color: #111111;
+  color: #000000;
 }
 .drop-sub {
   font-size: 0.82rem;
   font-weight: 600;
-  color: #111111;
-  opacity: 0.8;
+  color: #000000;
+  opacity: 0.85;
   margin-top: 6px;
 }
 
@@ -96,8 +104,8 @@ textarea:focus {
   text-align: right;
   font-size: 0.82rem;
   font-weight: 700;
-  color: #111111;
-  margin-top: 8px;
+  color: #000000;
+  margin-top: 10px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -107,27 +115,27 @@ textarea:focus {
   padding: 14px 20px;
   background: #1E1E1E;
   color: #FFFFFF;
-  border: 2px solid #111111;
+  border: 2px solid #000000;
   border-radius: 999px;
   font-family: inherit;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
-  box-shadow: 3px 3px 0px #111111;
+  box-shadow: 4px 6px 0px #000000;
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 .btn-analisis:hover:not(:disabled) {
   transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0px #111111;
+  box-shadow: 5px 7px 0px #000000;
 }
 .btn-analisis:active:not(:disabled) {
-  transform: translate(2px, 2px);
-  box-shadow: 0px 0px 0px #111111;
+  transform: translate(3px, 4px);
+  box-shadow: 0px 0px 0px #000000;
 }
 .btn-analisis:disabled {
-  background: #E4E4E7;
-  color: #71717A;
-  border-color: #111111;
+  background: #525252;
+  color: #D4D4D8;
+  border-color: #000000;
   box-shadow: none;
   cursor: not-allowed;
 }
@@ -135,12 +143,12 @@ textarea:focus {
 .error-box {
   margin-top: 16px;
   padding: 12px 16px;
-  background: #FF7E5F;
-  border: 2px solid #111111;
-  color: #111111;
+  background: #FF7A5C;
+  border: 2px solid #000000;
+  color: #000000;
   font-weight: 700;
-  border-radius: 16px;
-  box-shadow: 3px 3px 0px #111111;
+  border-radius: 18px;
+  box-shadow: 4px 6px 0px #000000;
 }
 
 .model-grid {
@@ -151,54 +159,60 @@ textarea:focus {
 }
 .model-card {
   padding: 18px 20px;
-  background: #FFCA7A;
-  border-radius: 20px;
-  box-shadow: 3px 3px 0px #111111;
+  background: #FFDB58;
+  border: 2px solid #000000;
+  border-radius: 24px;
+  box-shadow: 4px 6px 0px #000000;
+}
+.model-card:nth-child(2n) {
+  background: #FFB2EF;
 }
 .model-tag {
   display: inline-block;
   font-size: 0.72rem;
-  font-weight: 700;
-  color: #111111;
-  background: #FBF982;
-  border: 2px solid #111111;
+  font-weight: 800;
+  color: #000000;
+  background: #FDFD96;
+  border: 2px solid #000000;
   padding: 2px 10px;
   border-radius: 999px;
   margin-bottom: 8px;
 }
 .model-nama {
   font-size: 1rem;
-  font-weight: 700;
-  color: #111111;
+  font-weight: 800;
+  color: #000000;
   margin-bottom: 6px;
 }
 .model-accuracy {
   font-size: 0.92rem;
-  font-weight: 600;
-  color: #111111;
+  font-weight: 700;
+  color: #000000;
   font-variant-numeric: tabular-nums;
 }
 .model-placeholder {
-  background: #FFA6E8;
+  background: #FFB2EF;
   border-style: dashed;
 }
 
 .teks-hasil-card {
   margin-top: 20px;
-  background: #FFFDF5;
-  border-radius: 20px;
-  box-shadow: 3px 3px 0px #111111;
+  background: #FDFD96;
+  border: 2px solid #000000;
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 4px 6px 0px #000000;
 }
 .teks-hasil-judul {
   font-size: 0.98rem;
-  font-weight: 700;
-  color: #111111;
+  font-weight: 800;
+  color: #000000;
   margin-bottom: 10px;
 }
 .teks-hasil-isi {
   font-size: 0.9rem;
   line-height: 1.65;
-  color: #111111;
+  color: #000000;
   max-height: 220px;
   overflow-y: auto;
   white-space: pre-wrap;
@@ -208,7 +222,7 @@ textarea:focus {
   padding: 24px;
 }
 .dropzone-dragging {
-  background: #B5F279;
+  background: #BAFCA2;
 }
 .file-preview-grid {
   display: flex;
@@ -224,10 +238,10 @@ textarea:focus {
   align-items: center;
   width: 128px;
   padding: 14px 10px 10px;
-  background: #FFFFFF;
-  border: 2px solid #111111;
-  border-radius: 16px;
-  box-shadow: 3px 3px 0px #111111;
+  background: #FDFD96;
+  border: 2px solid #000000;
+  border-radius: 18px;
+  box-shadow: 3px 4px 0px #000000;
   cursor: default;
 }
 .file-preview-icon {
@@ -235,15 +249,15 @@ textarea:focus {
   margin-bottom: 8px;
 }
 .file-preview-icon.pdf {
-  color: #FF7E5F;
+  color: #FF4911;
 }
 .file-preview-icon.txt {
-  color: #111111;
+  color: #000000;
 }
 .file-preview-name {
   font-size: 0.78rem;
   font-weight: 700;
-  color: #111111;
+  color: #000000;
   width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -259,41 +273,44 @@ textarea:focus {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #FF7E5F;
-  border: 2px solid #111111;
+  background: #FF7A5C;
+  border: 2px solid #000000;
   border-radius: 50%;
-  color: #111111;
+  color: #000000;
   font-size: 0.85rem;
   line-height: 1;
   cursor: pointer;
   padding: 0;
 }
 .file-remove-btn:hover {
-  background: #111111;
+  background: #000000;
   color: #FFFFFF;
 }
 
 .result-card {
   margin-top: 24px;
-  background: #FFFFFF;
+  background: #A388EE;
+  border: 2px solid #000000;
+  border-radius: 28px;
+  box-shadow: 4px 6px 0px #000000;
 }
 .result-file-header {
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 0.98rem;
-  font-weight: 700;
-  color: #111111;
+  font-weight: 800;
+  color: #000000;
   padding-bottom: 14px;
   margin-bottom: 16px;
-  border-bottom: 2px solid #111111;
+  border-bottom: 2px solid #000000;
 }
 .result-file-header i.pdf {
-  color: #FF7E5F;
+  color: #FF4911;
   font-size: 1.2rem;
 }
 .result-file-header i.txt {
-  color: #111111;
+  color: #000000;
   font-size: 1.2rem;
 }
 .result-card :deep(.hasil-wrap) {
@@ -302,9 +319,9 @@ textarea:focus {
 
 @media (max-width: 768px) {
   .card {
-    padding: 16px;
-    border-radius: 20px;
-    box-shadow: 3px 3px 0px #111111;
+    padding: 18px;
+    border-radius: 24px;
+    box-shadow: 3px 4px 0px #000000;
   }
   .card-title-row {
     flex-direction: column;

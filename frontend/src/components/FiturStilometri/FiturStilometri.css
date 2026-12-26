@@ -3,9 +3,10 @@
 }
 
 .fitur-wrap h3 {
-  font-family: 'Archivo Black', 'Space Grotesk', sans-serif;
-  font-size: 1.05rem;
-  color: #111111;
+  font-family: 'Lexend Mega', 'Public Sans', sans-serif;
+  font-size: 1.08rem;
+  letter-spacing: -0.03em;
+  color: #000000;
   margin-bottom: 16px;
   font-weight: 800;
 }
@@ -17,37 +18,37 @@
 }
 
 .fitur-card {
-  background: #FFFFFF;
-  border: 2px solid #111111;
-  border-radius: 20px;
-  padding: 16px;
-  box-shadow: 3px 3px 0px #111111;
+  background: #FFDB58;
+  border: 2px solid #000000;
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: 4px 6px 0px #000000;
 }
 
 .fitur-card:nth-child(4n + 1) {
-  background: #FFCA7A;
+  background: #FFDB58;
 }
 .fitur-card:nth-child(4n + 2) {
-  background: #B5F279;
+  background: #BAFCA2;
 }
 .fitur-card:nth-child(4n + 3) {
-  background: #FFA6E8;
+  background: #FFB2EF;
 }
 .fitur-card:nth-child(4n + 4) {
-  background: #7EC8E3;
+  background: #87CEEB;
 }
 
 .fitur-nama {
   font-size: 0.78rem;
-  color: #111111;
-  font-weight: 700;
+  color: #000000;
+  font-weight: 800;
   margin-bottom: 8px;
 }
 
 .fitur-nilai {
   font-size: 1.45rem;
   font-weight: 800;
-  color: #111111;
+  color: #000000;
   font-variant-numeric: tabular-nums;
   margin-bottom: 4px;
 }
@@ -55,7 +56,7 @@
 .fitur-ket {
   font-size: 0.75rem;
   font-weight: 600;
-  color: #111111;
+  color: #000000;
 }
 
 @media (max-width: 1024px) {
@@ -66,5 +67,8 @@
 @media (max-width: 480px) {
   .fitur-grid {
     grid-template-columns: 1fr;
+  }
+  .fitur-card {
+    box-shadow: 3px 4px 0px #000000;
   }
 }

@@ -7,40 +7,41 @@
   align-items: center;
   gap: 16px;
   padding: 20px 24px;
-  border-radius: 20px;
-  border: 2px solid #111111;
-  box-shadow: 4px 4px 0px #111111;
-  margin-bottom: 16px;
+  border-radius: 24px;
+  border: 2px solid #000000;
+  box-shadow: 4px 6px 0px #000000;
+  margin-bottom: 18px;
 }
 .ai {
-  background: #FF7E5F;
+  background: #FF7A5C;
 }
 .human {
-  background: #B5F279;
+  background: #BAFCA2;
 }
 
 .label-icon {
   font-size: 2rem;
-  color: #111111;
+  color: #000000;
 }
 .label-judul {
-  font-family: 'Archivo Black', 'Space Grotesk', sans-serif;
-  font-size: 1.35rem;
+  font-family: 'Lexend Mega', 'Public Sans', sans-serif;
+  font-size: 1.3rem;
   font-weight: 800;
-  color: #111111;
+  letter-spacing: -0.03em;
+  color: #000000;
 }
 .label-sub {
   font-size: 0.85rem;
-  font-weight: 600;
-  color: #111111;
+  font-weight: 700;
+  color: #000000;
   margin-top: 4px;
 }
 .label-persen {
   margin-left: auto;
-  font-family: 'Archivo Black', 'Space Grotesk', sans-serif;
-  font-size: 2.35rem;
+  font-family: 'Lexend Mega', 'Public Sans', sans-serif;
+  font-size: 2.2rem;
   font-weight: 800;
-  color: #111111;
+  color: #000000;
   font-variant-numeric: tabular-nums;
 }
 
@@ -48,28 +49,28 @@
   display: flex;
   height: 44px;
   background: #FFFFFF;
-  border: 2px solid #111111;
+  border: 2px solid #000000;
   border-radius: 999px;
   overflow: hidden;
-  box-shadow: 3px 3px 0px #111111;
+  box-shadow: 3px 4px 0px #000000;
 }
 .bar-human {
-  background: #7EC8E3;
-  color: #111111;
-  font-weight: 700;
+  background: #87CEEB;
+  color: #000000;
+  font-weight: 800;
   display: flex;
   align-items: center;
   padding-left: 16px;
   font-size: 0.86rem;
   white-space: nowrap;
-  border-right: 2px solid #111111;
+  border-right: 2px solid #000000;
   font-variant-numeric: tabular-nums;
   transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .bar-ai {
-  background: #FF7E5F;
-  color: #111111;
-  font-weight: 700;
+  background: #FF7A5C;
+  color: #000000;
+  font-weight: 800;
   display: flex;
   align-items: center;
   padding-left: 14px;
@@ -83,11 +84,12 @@
   .label-utama {
     padding: 16px;
     gap: 12px;
+    box-shadow: 3px 4px 0px #000000;
   }
   .label-judul {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
   }
   .label-persen {
-    font-size: 1.75rem;
+    font-size: 1.65rem;
   }
 }
