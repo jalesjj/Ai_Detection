@@ -317,6 +317,56 @@ textarea:focus {
   margin-top: 0;
 }
 
+.export-card-footer {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 2px dashed #000000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.export-footer-label {
+  font-family: 'Lexend Mega', 'Public Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #000000;
+}
+
+.batch-export-card {
+  margin-top: 22px;
+  background: #FFDB58;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.batch-export-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: #FDFD96;
+  border: 2px solid #000000;
+  border-radius: 999px;
+  padding: 2px 10px;
+  margin-bottom: 6px;
+  color: #000000;
+}
+.batch-export-info h3 {
+  font-family: 'Lexend Mega', 'Public Sans', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #000000;
+  margin-bottom: 4px;
+}
+.batch-export-info p {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #000000;
+}
+
 @media (max-width: 768px) {
   .card {
     padding: 18px;

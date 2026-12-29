@@ -38,6 +38,8 @@ class DetectionHistory(Base):
     confidence = Column(Float, nullable=False)
     prob_human = Column(Float, nullable=False)
     prob_ai = Column(Float, nullable=False)
+    fitur_json = Column(Text, nullable=True)
+    model_version = Column(String(20), nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)
 
     user = relationship("User", back_populates="histories")

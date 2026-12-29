@@ -2,6 +2,7 @@ import joblib
 import pandas as pd
 import pdfplumber
 import io
+import json
 import os
 import re
 import uuid
@@ -30,7 +31,7 @@ STILOMETRI_MODELS = {
     "v2": stilometri_v2,
     "v3": stilometri_v3,
 }
-ACTIVE_STILOMETRI_VERSION = "v1"
+ACTIVE_STILOMETRI_VERSION = "v3"
 
 app = FastAPI(title="Detektor AI", version="1.0.0")
 
@@ -76,6 +77,8 @@ def on_startup():
     try:
         db.execute(sql_text("ALTER TABLE detection_history ADD COLUMN IF NOT EXISTS pdf_path VARCHAR(500);"))
         db.execute(sql_text("ALTER TABLE detection_history ADD COLUMN IF NOT EXISTS batch_id VARCHAR(64);"))
+        db.execute(sql_text("ALTER TABLE detection_history ADD COLUMN IF NOT EXISTS fitur_json TEXT;"))
+        db.execute(sql_text("ALTER TABLE detection_history ADD COLUMN IF NOT EXISTS model_version VARCHAR(20);"))
         db.commit()
         seed_default_users(db)
 
@@ -93,11 +96,11 @@ def on_startup():
         if active_row and active_row.version in STILOMETRI_MODELS:
             ACTIVE_STILOMETRI_VERSION = active_row.version
         else:
-            v1_row = db.query(ModelVersionSetting).filter(ModelVersionSetting.version == "v1").first()
-            if v1_row:
-                v1_row.status = "aktif"
+            v3_row = db.query(ModelVersionSetting).filter(ModelVersionSetting.version == "v3").first()
+            if v3_row:
+                v3_row.status = "aktif"
                 db.commit()
-            ACTIVE_STILOMETRI_VERSION = "v1"
+            ACTIVE_STILOMETRI_VERSION = "v3"
     finally:
         db.close()
 
@@ -222,6 +225,8 @@ def predict(
             confidence=confidence,
             prob_human=prob_human,
             prob_ai=prob_ai,
+            fitur_json=json.dumps(fitur) if fitur else None,
+            model_version=hasil.get("model_version"),
         )
         db.add(history)
         db.commit()
@@ -263,6 +268,8 @@ def get_riwayat(
             "confidence": r.confidence,
             "prob_human": r.prob_human,
             "prob_ai": r.prob_ai,
+            "fitur": json.loads(r.fitur_json) if r.fitur_json else None,
+            "model_version": r.model_version,
             "created_at": (r.created_at.isoformat() + "Z") if r.created_at else None,
         }
         for r in rows

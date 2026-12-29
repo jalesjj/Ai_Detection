@@ -34,7 +34,7 @@
     <div v-if="showModal" class="modal-backdrop" @click.self="showModal = false">
       <div class="modal-card">
         <div class="modal-header">
-          <h3>{{ isRegisterMode ? 'Register (Publik)' : 'Login' }}</h3>
+          <h3>{{ isRegisterMode ? 'Register' : 'Login' }}</h3>
           <button class="modal-close" @click="showModal = false">&times;</button>
         </div>
 

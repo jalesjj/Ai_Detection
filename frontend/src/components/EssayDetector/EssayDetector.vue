@@ -61,6 +61,19 @@
     <!-- Error -->
     <div v-if="error" class="error-box">{{ error }}</div>
 
+    <!-- Batch Export Card (di antara input card dan hasil analyze) -->
+    <div v-if="validExportEntries.length > 1" class="card batch-export-card">
+      <div class="batch-export-info">
+        <span class="batch-export-tag">BATCH REPORT</span>
+        <h3>Export All {{ validExportEntries.length }} Files</h3>
+        <p>Includes batch summary table + complete verdict, writing style analysis, and text for each file.</p>
+      </div>
+      <ExportButton
+        :label="`Export All (${validExportEntries.length} Files)`"
+        :entries="validExportEntries"
+      />
+    </div>
+
     <!-- Hasil -->
     <div v-for="(item, idx) in results" :key="idx" class="card result-card">
       <div v-if="item.fileName" class="result-file-header">
@@ -95,6 +108,11 @@
           :fitur="item.result ? item.result.fitur : null"
           :model-version="item.result ? item.result.model_version : ''"
         />
+
+        <div class="export-card-footer">
+          <span class="export-footer-label">Export Report</span>
+          <ExportButton :entries="[buildExportEntry(item)]" />
+        </div>
       </template>
     </div>
   </div>

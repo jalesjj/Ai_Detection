@@ -34,6 +34,13 @@
 
     <div v-else class="history-list">
       <div v-for="group in groupedItems" :key="group.key" class="card history-card">
+        <div class="history-card-top">
+          <ExportButton
+            :label="group.items.length > 1 ? `Export (${group.items.length} Files)` : 'Export'"
+            :entries="buildGroupExportEntries(group)"
+          />
+        </div>
+
         <div
           v-for="(item, idx) in group.items"
           :key="item.id"
@@ -86,7 +93,7 @@
         </div>
 
         <div class="history-footer">
-          <span>{{ formatDate(group.created_at) }}</span>
+          <span class="history-date">{{ formatDate(group.created_at) }}</span>
         </div>
       </div>
     </div>

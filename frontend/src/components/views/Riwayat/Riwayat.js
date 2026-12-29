@@ -1,8 +1,10 @@
 import axios from 'axios'
 import { authHeaders } from '../../../utils/auth'
+import ExportButton from '../../ExportButton/ExportButton.vue'
 
 export default {
   name: 'RiwayatView',
+  components: { ExportButton },
   data() {
     return {
       items: [],
@@ -67,6 +69,19 @@ export default {
   methods: {
     toggleExpand(id) {
       this.expandedIds[id] = !this.expandedIds[id]
+    },
+    buildGroupExportEntries(group) {
+      return (group.items || []).map((item) => ({
+        fileName: item.file_name || null,
+        text: item.text_preview || '',
+        label: item.label || '-',
+        confidence: item.confidence ?? '-',
+        probHuman: item.prob_human ?? '-',
+        probAi: item.prob_ai ?? '-',
+        fitur: item.fitur || null,
+        modelVersion: item.model_version || '',
+        createdAt: item.created_at || group.created_at,
+      }))
     },
     async openPdf(id) {
       try {

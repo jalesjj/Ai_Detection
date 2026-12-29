@@ -1,11 +1,12 @@
 import axios from 'axios'
 import HasilDeteksi from '../HasilDeteksi/HasilDeteksi.vue'
 import FiturStilometri from '../FiturStilometri/FiturStilometri.vue'
+import ExportButton from '../ExportButton/ExportButton.vue'
 import { authHeaders } from '../../utils/auth'
 
 export default {
   name: 'EssayDetector',
-  components: { HasilDeteksi, FiturStilometri },
+  components: { HasilDeteksi, FiturStilometri, ExportButton },
   data() {
     return {
       mode: 'teks',
@@ -17,7 +18,28 @@ export default {
       error: null,
     }
   },
+  computed: {
+    validExportEntries() {
+      return this.results
+        .filter((item) => item.result && !item.error)
+        .map((item) => this.buildExportEntry(item))
+    },
+  },
   methods: {
+    buildExportEntry(item) {
+      const r = item.result || {}
+      return {
+        fileName: item.fileName || null,
+        text: item.text || '',
+        label: r.label || '-',
+        confidence: r.confidence ?? '-',
+        probHuman: r.detail ? r.detail.prob_human : '-',
+        probAi: r.detail ? r.detail.prob_ai : '-',
+        fitur: r.fitur || null,
+        modelVersion: r.model_version || '',
+        createdAt: item.createdAt || new Date().toISOString(),
+      }
+    },
     readTxtFile(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader()
@@ -56,6 +78,7 @@ export default {
             text: this.inputText,
             result: res.data,
             error: null,
+            createdAt: new Date().toISOString(),
           }]
         } else {
           const batchResults = []
@@ -75,6 +98,7 @@ export default {
                 text,
                 result: res.data,
                 error: null,
+                createdAt: new Date().toISOString(),
               })
             } catch {
               batchResults.push({

@@ -13,7 +13,7 @@
   margin-bottom: 18px;
 }
 .ai {
-  background: #FF7A5C;
+  background: #FF6B6B;
 }
 .human {
   background: #BAFCA2;
@@ -55,7 +55,7 @@
   box-shadow: 3px 4px 0px #000000;
 }
 .bar-human {
-  background: #87CEEB;
+  background: #BAFCA2;
   color: #000000;
   font-weight: 800;
   display: flex;
@@ -68,7 +68,7 @@
   transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .bar-ai {
-  background: #FF7A5C;
+  background: #69D2E7;
   color: #000000;
   font-weight: 800;
   display: flex;
